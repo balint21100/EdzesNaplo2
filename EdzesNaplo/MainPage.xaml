@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:EdzesNaplo"
+             x:Class="EdzesNaplo.MainPage">
+    <ContentPage.Resources>
+        <DataTemplate x:Key="edzesCollectionItem" x:DataType="local:Edzes">
+            <Border Stroke="LightGray" StrokeThickness="1">
+                <VerticalStackLayout Padding="8">
+                    <Label Text="Cím:"/>
+                    <Label Text="{Binding Title}" FontSize="Medium" FontAttributes="Bold" />
+                    <Label Text="Idő:"/>
+                    <Label Text="{Binding Date}"/>
+                    <Label Text="Leírás"/>
+                    <Label Text="{Binding Details}" />
+                    <Label Text="Megjegyzés:"/>
+                    <Label Text="{Binding Comment}" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="50,*,50">
+
+            <Grid Grid.Row="0" 
+              ColumnDefinitions="*,Auto,*" 
+              BackgroundColor="#ADD8E6">
+                <Label Grid.Column="1" 
+                   Text="{Binding CurrentDate}" 
+                   VerticalOptions="Center" 
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold" />
+
+
+            </Grid>
+
+            <CollectionView Grid.Row="1" 
+                        x:Name="MyListView" 
+                        Margin="10" 
+                            ItemsSource="{Binding Edzesek}"
+                            SelectedItem="{Binding Selectededzes}"
+                            SelectionMode="Single"
+                            ItemTemplate="{StaticResource edzesCollectionItem}">
+            </CollectionView>
+
+            <FlexLayout Grid.Row="2" 
+                    Direction="Row" 
+                    BackgroundColor="#D3D3D3"
+                    JustifyContent="SpaceAround">
+                <Button  Command="{Binding NewEdzesCommand}" Text="➕ Új" BackgroundColor="#00AA00" TextColor="White" CornerRadius="10"  FlexLayout.Grow="1"/>
+
+                <Button  
+                    Command="{Binding EditEdzesCommand}"  
+                    Text="✍️ Edit" 
+                    BackgroundColor="#FFA500" 
+                    TextColor="White" 
+                    CornerRadius="10" 
+                    FlexLayout.Grow="1"
+                    />
+
+                <Button  Command="{Binding DeleteEdzesCommand}" Text="🗑️ Törlés" BackgroundColor="#ff4444" TextColor="White" CornerRadius="10"  FlexLayout.Grow="1"/>
+
+                <Button  Command="{Binding GoToStatPageCommand}" Text="📊 Stat" BackgroundColor="#ADD8E6" TextColor="#333333" CornerRadius="10"  FlexLayout.Grow="1"/>
+
+                <Button 
+                    Command="{Binding ShareEdzesCommand}" 
+                    Text="📤 Megosztás" 
+                    BackgroundColor="#512BD4" 
+                    TextColor="White" 
+                    CornerRadius="10" 
+                    FlexLayout.Grow="1"
+                    />
+
+            </FlexLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
